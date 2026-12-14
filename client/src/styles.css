@@ -1,0 +1,169 @@
+* { box-sizing: border-box; }
+:root { --bg: #0b0b0d; --card: #16161a; --line: #26262d; --accent: #ffd60a; --accent2: #ff7a00; --text: #ececf1; --muted: #8b8b98; }
+body { margin: 0; font-family: "Segoe UI", system-ui, "Noto Sans Thai", sans-serif; background: var(--bg); color: var(--text); }
+a { cursor: pointer; }
+.muted { color: var(--muted); }
+small { color: var(--muted); }
+
+/* แถบบน */
+.nav { background: #0b0b0dee; backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); }
+.navin { max-width: 1120px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.logo { font-weight: 800; font-size: 20px; color: #fff; cursor: pointer; letter-spacing: -0.5px; white-space: nowrap; }
+.logo i { color: var(--accent); font-style: normal; margin-right: 4px; }
+.logo span { color: var(--accent); }
+.right { display: flex; gap: 10px; align-items: center; }
+.user { width: 130px; border-radius: 999px !important; }
+.cartbtn { background: #1f1f26; color: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.cartbtn:hover { border-color: var(--accent); }
+.menuwrap { position: relative; }
+.menubtn { background: #1f1f26; color: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.menubtn:hover, .menubtn.on { border-color: var(--accent); color: var(--accent); }
+.menudrop { position: absolute; right: 0; top: calc(100% + 10px); min-width: 210px; padding: 8px; display: flex; flex-direction: column; gap: 4px; z-index: 20; background: #1b1b21; box-shadow: 0 16px 48px #000d; }
+.menudrop button { width: 100%; text-align: left; background: transparent; color: var(--text); border: 0; border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.menudrop button:hover { background: #26262d; color: #fff; }
+.menudrop button.on { background: var(--accent); color: #111; }
+.menudrop button.accent { color: var(--accent); }
+.menudrop button.accent:hover { background: #261f00; color: var(--accent); }
+.menudrop button.danger { color: #ff7b8a; }
+.menudrop button.danger:hover { background: #3a1216; color: #ffb4b8; }
+.menudivider { height: 1px; background: var(--line); margin: 4px 0; }
+.menustatus { color: var(--accent); font-size: 13px; font-weight: 600; padding: 8px 12px; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 80px; position: relative; }
+input, select, textarea { background: #101014; color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: inherit; width: 100%; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+textarea { min-height: 90px; resize: vertical; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+.error { background: #3a1216; border: 1px solid #7a2229; color: #ffb4b8; padding: 10px 14px; border-radius: 10px; margin-bottom: 12px; cursor: pointer; }
+
+.btn { border: 0; border-radius: 10px; padding: 10px 18px; font: inherit; font-weight: 700; color: #111; cursor: pointer; }
+.btn.green { background: var(--accent); }
+.btn.green:hover:not(:disabled) { background: #ffe34d; }
+.btn.gray { background: #2a2a32; color: #fff; }
+.btn.full { width: 100%; }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.mini { background: #2a2a32; color: #fff; border: 0; width: 28px; height: 28px; border-radius: 8px; cursor: pointer; }
+.mini:hover { background: #3a3a44; }
+
+/* แบนเนอร์ */
+.hero { position: relative; display: flex; border-radius: 24px; overflow: hidden; margin-bottom: 24px; cursor: pointer; min-height: 260px; border: 1px solid var(--line); }
+.herocover { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; padding-right: 8%; }
+.herocover span, .gcover span, .dcover span { font-size: 150px; font-weight: 900; color: #ffffff22; }
+.herotext { position: relative; padding: 36px; display: flex; flex-direction: column; gap: 10px; max-width: 560px; background: linear-gradient(90deg, #0b0b0dee 40%, transparent); width: 100%; justify-content: center; }
+.herotext small { color: var(--accent); font-weight: 800; text-transform: uppercase; letter-spacing: 2px; font-size: 12px; }
+.herotext h2 { margin: 0; font-size: 36px; color: #fff; letter-spacing: -1px; }
+.herotext p { margin: 0; color: #c4c4cc; }
+.dots { position: absolute; bottom: 14px; right: 20px; display: flex; gap: 6px; }
+.dots i { width: 8px; height: 8px; background: #fff4; border-radius: 50%; }
+.dots i.on { background: var(--accent); width: 22px; border-radius: 4px; }
+
+/* ค้นหา + ชิป */
+.searchbar { margin-bottom: 14px; }
+.searchbar input { padding: 15px 22px; font-size: 16px; border-radius: 999px; background: var(--card); }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+.chips a { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 13px; font-weight: 600; color: #c4c4cc; }
+.chips a small { margin-left: 4px; }
+.chips a:hover { border-color: var(--accent); }
+.chips a.on { background: var(--accent); border-color: var(--accent); color: #111; }
+.chips a.on small { color: #111a; }
+.sec { margin: 0 0 14px; font-size: 20px; color: #fff; }
+.sec small { font-size: 13px; font-weight: 400; margin-left: 8px; }
+
+/* การ์ดกริด */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+.gcard { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; cursor: pointer; transition: transform .15s, border-color .15s; }
+.gcard:hover { transform: translateY(-4px); border-color: var(--accent); }
+.gcover { position: relative; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; }
+.gcover span { font-size: 90px; }
+.gcover em { position: absolute; font-style: normal; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+.gcover .off { top: 10px; left: 10px; background: var(--accent2); color: #111; }
+.gcover .plt { bottom: 10px; right: 10px; background: #000a; color: #fff; }
+.gbody { padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+.gbody b { font-size: 16px; color: #fff; }
+.gprice { display: flex; align-items: baseline; gap: 8px; margin: 4px 0 6px; }
+.gprice strong { font-size: 22px; color: var(--accent); }
+.gprice s { color: var(--muted); font-size: 13px; }
+
+/* ป้ายราคา (แบนเนอร์ / หน้าเกม) */
+.pricebox { display: inline-flex; align-items: center; gap: 8px; }
+.badge { background: var(--accent2); color: #111; font-weight: 800; font-size: 13px; padding: 3px 9px; border-radius: 999px; }
+.pp { display: flex; align-items: baseline; gap: 8px; }
+.pp s { color: var(--muted); font-size: 13px; order: 2; }
+.pp b { color: var(--accent); font-size: 22px; }
+
+/* ตะกร้า */
+.cartpanel { position: absolute; right: 20px; top: 12px; width: 380px; z-index: 5; box-shadow: 0 16px 48px #000d; background: #1b1b21; }
+.cartpanel h3 { margin-top: 0; }
+.crow { display: flex; align-items: center; gap: 10px; margin: 10px 0; font-size: 14px; }
+.grow { flex: 1; }
+.thumb { flex: none; border-radius: 8px; }
+.thumb.sm { width: 48px; height: 36px; }
+
+/* หน้าเกม */
+.detail h1 { color: #fff; font-size: 38px; letter-spacing: -1px; margin: 10px 0 16px; }
+.back { color: var(--accent); font-size: 14px; font-weight: 600; }
+.dgrid { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; }
+.dcover { aspect-ratio: 16 / 7; display: flex; align-items: center; justify-content: center; border-radius: 20px; }
+.list { display: flex; flex-direction: column; gap: 10px; }
+.item { display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--line); padding: 12px 16px; border-radius: 14px; }
+.item .info { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.item b { color: #fff; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tags span { background: #26262d; color: #c4c4cc; padding: 2px 10px; border-radius: 999px; font-size: 12px; }
+.tags .plat { background: #3a3000; color: var(--accent); }
+
+/* รหัสที่ซื้อ */
+.receipt { border-color: var(--accent); margin-bottom: 18px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.receipt h2 { margin: 0; color: var(--accent); }
+.codebox { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #101014; border: 1px solid var(--line); border-radius: 12px; width: 100%; }
+.codebox span:first-child { flex: 1; }
+.codebox code { font-family: Consolas, monospace; color: var(--accent); letter-spacing: 1px; background: #000; padding: 5px 12px; border-radius: 8px; }
+.mini.wide { width: auto; padding: 0 12px; }
+
+.sellform { display: flex; flex-direction: column; gap: 12px; }
+.sellform h2 { margin: 0; color: #fff; }
+.sellgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.adminstack { display: flex; flex-direction: column; gap: 20px; }
+.admingrid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.reqpanel { margin-bottom: 18px; display: flex; flex-direction: column; gap: 10px; border-color: var(--accent); }
+.reqpanel h3 { margin: 0; color: var(--accent); }
+.reqbtn { background: transparent; color: var(--accent); border: 1px solid #594900; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.reqbtn:hover { background: #261f00; }
+.reqstatus { color: var(--accent); font-size: 12px; font-weight: 600; }
+.roleselect { width: 130px; }
+.soldtag { background: #3a1216 !important; color: #ffb4b8 !important; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* Auth & Role UI */
+.authwrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.authcard { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 14px; padding: 28px; }
+.center { text-align: center; }
+.authtabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #101014; padding: 4px; border-radius: 12px; border: 1px solid var(--line); }
+.authtabs button { background: transparent; color: var(--muted); border: 0; padding: 9px; border-radius: 8px; font: inherit; font-weight: 700; cursor: pointer; }
+.authtabs button.on { background: var(--accent); color: #111; }
+.authform { display: flex; flex-direction: column; gap: 12px; }
+
+.userchip { display: inline-flex; align-items: center; gap: 8px; background: #16161a; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 13px; white-space: nowrap; }
+.userchip b { color: #fff; }
+.role { font-style: normal; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+.role.user { background: #26262d; color: #c4c4cc; }
+.role.seller { background: #3a3000; color: var(--accent); }
+.role.admin { background: #4a1720; color: #ff7b8a; }
+.logoutbtn { background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+.logoutbtn:hover { color: #fff; border-color: #ff7b8a; }
+
+.devbar { background: #261f00; border-bottom: 1px solid #594900; color: var(--accent); padding: 6px 20px; display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; font-size: 13px; font-weight: 600; }
+.devroles { display: inline-flex; gap: 4px; background: #0b0b0d; padding: 3px; border-radius: 999px; }
+.devroles button { background: transparent; color: var(--muted); border: 0; border-radius: 999px; padding: 3px 10px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.devroles button.on { background: var(--accent); color: #111; }
+.devexit { background: transparent; color: #ffb4b8; border: 1px solid #7a2229; border-radius: 999px; padding: 3px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+
+@media (max-width: 720px) {
+  .dgrid, .sellgrid, .admingrid { grid-template-columns: 1fr; }
+  .navin { gap: 10px; }
+  .logo { font-size: 16px; }
+  .userchip { display: none; }
+  .herotext h2 { font-size: 26px; }
+  .cartpanel { left: 20px; width: auto; }
+}
